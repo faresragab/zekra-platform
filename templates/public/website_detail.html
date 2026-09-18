@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ settings.partner1_name }} & {{ settings.partner2_name }} — Our Story</title>
+<meta name="theme-color" content="#210f18">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#210f18;--bg2:#351522;--paper:#fff5f7;--muted:#cdb2ba;--gold:#d89aaa;--gold2:#f6ccd6;--line:rgba(246,204,214,.22);--white:#fff8fa;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--paper);font-family:"DM Sans",sans-serif;font-weight:300;overflow-x:hidden;line-height:1.6;}
+a{color:inherit;text-decoration:none;}
+.wrap{max-width:1100px;margin:auto;padding:110px 25px;}
+.center{text-align:center;}
+.kicker{font-size:10px;letter-spacing:5px;text-transform:uppercase;color:var(--gold);margin-bottom:18px;}
+.title{font-family:"Cormorant Garamond",serif;font-size:clamp(52px,8vw,105px);font-weight:400;line-height:.88;}
+.lead{max-width:620px;margin:28px auto 0;color:var(--muted);font-size:14px;line-height:2;}
+.hero{min-height:90svh;position:relative;display:grid;place-items:center;text-align:center;background:linear-gradient(180deg,#100c0e,#0d0b0c);}
+.hero h1{font-family:"Cormorant Garamond",serif;font-weight:400;font-size:clamp(70px,15vw,170px);line-height:.75;letter-spacing:-3px;}
+.hero h1 em{font-size:.42em;color:var(--gold);display:block;letter-spacing:0;font-style:normal;margin:16px 0;}
+.hero-date{margin-top:30px;font-size:10px;letter-spacing:5px;color:var(--muted);}
+.story{background:var(--paper);color:#211b19;}
+.story .kicker{color:#9d7950;}
+.memory-section{margin-top:60px;position:relative;min-height:560px;display:flex;justify-content:center;align-items:center;}
+.memory-stack{width:min(360px,86vw);height:480px;position:relative;touch-action:pan-y;}
+.memory-card{position:absolute;inset:0;background:#fff;padding:10px;box-shadow:0 25px 70px rgba(45,30,20,.18);}
+.memory-card img{width:100%;height:100%;object-fit:cover;display:block;}
+.gallery{background:#100d0e;}
+.grid{margin-top:50px;display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
+.card{overflow:hidden;background:#181315;position:relative;}
+.card img{width:100%;height:340px;object-fit:cover;display:block;}
+.card figcaption{position:absolute;bottom:0;left:0;right:0;padding:20px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.7));font-family:"Cormorant Garamond";font-size:22px;}
+.counter{background:linear-gradient(135deg,#351522,#210f18);text-align:center;}
+.counter-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:800px;margin:45px auto 0;}
+.time{border:1px solid var(--line);padding:24px 10px;}
+.time b{display:block;font-family:"Cormorant Garamond";font-size:48px;font-weight:400;color:var(--gold2);line-height:1;}
+.time span{font-size:9px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;}
+.video{background:#f2ebe4;color:#211b19;}
+.video .kicker{color:#9d7950;}
+.video-box{margin-top:45px;overflow:hidden;background:#d7cec4;}
+.video-box video{width:100%;display:block;max-height:640px;object-fit:cover;}
+.letter{background:#e9dfd5;color:#211b19;text-align:center;}
+.letter-box{max-width:700px;margin:40px auto 0;padding:50px 35px;border:1px solid rgba(80,60,45,.2);background:rgba(255,255,255,.18);}
+.letter-text{font-family:"Cormorant Garamond";font-size:clamp(26px,4.5vw,44px);line-height:1.2;font-style:italic;white-space:pre-line;}
+.signature{margin-top:24px;font-size:10px;letter-spacing:4px;color:#9d7950;text-transform:uppercase;}
+.final{min-height:70svh;display:grid;place-items:center;text-align:center;background:#210f18;}
+.final h2{font-family:"Cormorant Garamond";font-size:clamp(60px,12vw,150px);font-weight:400;line-height:.8;}
+.final h2 span{color:var(--gold);}
+footer{text-align:center;padding:50px 20px;border-top:1px solid var(--line);color:var(--muted);font-size:9px;letter-spacing:3px;}
+@media(max-width:700px){.grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div>
+    <div class="kicker">A story worth remembering</div>
+    <h1>{{ settings.partner1_name }}<em>&amp;</em>{{ settings.partner2_name }}</h1>
+    {% if settings.hero_year_label %}<div class="hero-date">{{ settings.hero_year_label }}</div>{% endif %}
+  </div>
+</header>
+
+{% if settings.beginning_text %}
+<section class="wrap center">
+  <div class="kicker">The beginning</div>
+  <h2 class="title">Two people.<br>One beautiful story.</h2>
+  <p class="lead">{{ settings.beginning_text|linebreaksbr }}</p>
+</section>
+{% endif %}
+
+{% if memory_cards %}
+<section class="story">
+  <div class="wrap">
+    <div class="center">
+      <div class="kicker">Our memories</div>
+      <h2 class="title">Little moments.<br>Forever ours.</h2>
+    </div>
+    <div class="memory-section">
+      <div class="memory-stack" id="memoryStack">
+        {% for card in memory_cards %}
+        <div class="memory-card">
+          <img src="{{ card.image.url }}" alt="Memory">
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if gallery_photos %}
+<section class="gallery">
+  <div class="wrap">
+    <div class="center">
+      <div class="kicker">Memories</div>
+      <h2 class="title">Little moments.<br>Big feelings.</h2>
+    </div>
+    <div class="grid">
+      {% for photo in gallery_photos %}
+      <figure class="card">
+        <img src="{{ photo.image.url }}" alt="Memory">
+        {% if photo.caption %}<figcaption>{{ photo.caption }}</figcaption>{% endif %}
+      </figure>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="counter">
+  <div class="wrap center">
+    <div class="kicker">Our time together</div>
+    <h2 class="title">Every second<br>counts.</h2>
+    <div class="counter-grid">
+      <div class="time"><b id="days">00</b><span>Days</span></div>
+      <div class="time"><b id="hours">00</b><span>Hours</span></div>
+      <div class="time"><b id="minutes">00</b><span>Minutes</span></div>
+      <div class="time"><b id="seconds">00</b><span>Seconds</span></div>
+    </div>
+  </div>
+</section>
+
+{% if video_clip %}
+<section class="video">
+  <div class="wrap">
+    <div class="center">
+      <div class="kicker">Our film</div>
+      <h2 class="title">Some memories<br>move.</h2>
+    </div>
+    <div class="video-box">
+      <video controls playsinline {% if video_clip.poster_image %}poster="{{ video_clip.poster_image.url }}"{% endif %}>
+        <source src="{{ video_clip.video_file.url }}" type="video/mp4">
+      </video>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if settings.letter_text %}
+<section class="letter">
+  <div class="wrap">
+    <div class="kicker">A little note</div>
+    <div class="letter-box">
+      <div class="letter-text">{{ settings.letter_text }}</div>
+      {% if settings.letter_signature %}<div class="signature">{{ settings.letter_signature }}</div>{% endif %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="final">
+  <div>
+    <div class="kicker">And now...</div>
+    <h2>Our<br><span>story.</span></h2>
+  </div>
+</section>
+
+<footer>
+  MADE WITH LOVE · {{ settings.partner1_name }} &amp; {{ settings.partner2_name }} · A ZEKRA.STORE77 SITE
+</footer>
+
+{% if settings.background_music %}
+<audio autoplay loop><source src="{{ settings.background_music.url }}" type="audio/mpeg"></audio>
+{% endif %}
+
+<script>
+const startDate = new Date("{{ settings.story_start_date|date:'Y-m-d' }}T00:00:00");
+function countUp(){
+  const diff = Math.max(0, new Date() - startDate);
+  document.getElementById('days').textContent = String(Math.floor(diff/86400000)).padStart(2,'0');
+  document.getElementById('hours').textContent = String(Math.floor(diff/3600000)%24).padStart(2,'0');
+  document.getElementById('minutes').textContent = String(Math.floor(diff/60000)%60).padStart(2,'0');
+  document.getElementById('seconds').textContent = String(Math.floor(diff/1000)%60).padStart(2,'0');
+}
+countUp();
+setInterval(countUp,1000);
+</script>
+</body>
+</html>

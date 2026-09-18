@@ -1,0 +1,26 @@
+{% extends "clients/base.html" %}
+{% block title %}Video — Zekra{% endblock %}
+{% block content %}
+  <h1>Our Film</h1>
+  <div class="card">
+    {% if video_clip %}
+      <p class="muted">A video is currently set for your site.</p>
+      <video src="{{ video_clip.video_file.url }}" controls style="max-width:100%;border-radius:8px;margin-bottom:16px;"></video>
+    {% else %}
+      <p class="muted">No video uploaded yet. This section stays hidden on your public site until you add one.</p>
+    {% endif %}
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button class="btn" type="submit">{% if video_clip %}Replace video{% else %}Upload video{% endif %}</button>
+    </form>
+  </div>
+  {% if video_clip %}
+  <div class="card">
+    <form method="post" action="{% url 'clients:delete_video' %}">
+      {% csrf_token %}
+      <button class="btn btn-danger" type="submit">Remove video</button>
+    </form>
+  </div>
+  {% endif %}
+{% endblock %}

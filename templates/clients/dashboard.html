@@ -1,0 +1,14 @@
+{% extends "clients/base.html" %}
+{% block title %}Dashboard — Zekra{% endblock %}
+{% block content %}
+  <h1>Welcome, {{ request.user.client.display_name }}</h1>
+  <div class="card">
+    {% if website %}
+      <p>Your website: <a class="link" href="/{{ website.slug }}/" target="_blank">zekra.store/{{ website.slug }}/</a></p>
+      <p class="muted">Status: {% if website.is_active %}Active{% else %}Inactive — contact zekra.store77{% endif %}</p>
+      <p class="muted">{{ website.memory_cards.count }} memory cards &middot; {{ website.gallery_photos.count }} gallery photos</p>
+    {% else %}
+      <p>No website has been set up for your account yet. Please contact zekra.store77.</p>
+    {% endif %}
+  </div>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "clients/base.html" %}
+{% block title %}Memory Cards — Zekra{% endblock %}
+{% block content %}
+  <h1>Memory Cards</h1>
+  <div class="card">
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button class="btn" type="submit">Add card</button>
+    </form>
+  </div>
+  <div class="card">
+    <table>
+      <tr><th>Preview</th><th>Order</th><th></th></tr>
+      {% for card in cards %}
+      <tr>
+        <td><img src="{{ card.image.url }}" width="56" height="56" style="object-fit:cover;"></td>
+        <td>{{ card.order }}</td>
+        <td>
+          <form method="post" action="{% url 'clients:delete_memory_card' card.pk %}">
+            {% csrf_token %}
+            <button class="btn btn-danger" type="submit">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="3" class="muted">No memory cards yet.</td></tr>
+      {% endfor %}
+    </table>
+  </div>
+{% endblock %}

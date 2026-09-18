@@ -1,0 +1,32 @@
+{% extends "clients/base.html" %}
+{% block title %}Gallery — Zekra{% endblock %}
+{% block content %}
+  <h1>Gallery</h1>
+  <div class="card">
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button class="btn" type="submit">Add photo</button>
+    </form>
+  </div>
+  <div class="card">
+    <table>
+      <tr><th>Preview</th><th>Caption</th><th>Order</th><th></th></tr>
+      {% for photo in photos %}
+      <tr>
+        <td><img src="{{ photo.image.url }}" width="56" height="56" style="object-fit:cover;"></td>
+        <td>{{ photo.caption }}</td>
+        <td>{{ photo.order }}</td>
+        <td>
+          <form method="post" action="{% url 'clients:delete_gallery_photo' photo.pk %}">
+            {% csrf_token %}
+            <button class="btn btn-danger" type="submit">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="4" class="muted">No gallery photos yet.</td></tr>
+      {% endfor %}
+    </table>
+  </div>
+{% endblock %}
